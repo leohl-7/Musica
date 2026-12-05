@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 
 public class Playlist {
@@ -38,4 +37,62 @@ public class Playlist {
                     + ") - " + cancion.getDuracion() + " s");
         }
     }
+    public int contarCancionesDeArtista(String artista) {
+        int contador = 0;
+
+        for (Cancion c : canciones) {
+            if (c.getArtista().equals(artista)) {
+                contador = contador + 1;
+            }
+        }
+
+        return contador;
+    }
+
+    public Cancion buscarPorTitulo(String titulo) {
+
+        for (Cancion c : canciones) {
+
+            if (c.getTitulo().equals(titulo)) {
+                return c;
+            }
+
+        }
+
+        return null;
+    }
+
+    public Cancion cancionMasLarga() {
+        Cancion masLarga = null;
+
+        for (Cancion c : canciones) {
+            if (masLarga == null || c.getDuracion() >
+                    masLarga.getDuracion()) {
+                masLarga = c;
+            }
+        }
+
+        return masLarga;
+    }
+
+    public boolean eliminarCancion(String titulo) {
+        Cancion c = buscarPorTitulo(titulo);
+
+        if (c != null) {
+            canciones.remove(c);
+            return true;
+        }
+
+        return false;
+    }
+
+    public void mostrarCancionesDeArtista(String artista) {
+        for (Cancion c : canciones) {
+            if (c.getArtista().equals(artista)) {
+                System.out.println("- " + c.getTitulo());
+            }
+        }
+    }
+
+
 }
